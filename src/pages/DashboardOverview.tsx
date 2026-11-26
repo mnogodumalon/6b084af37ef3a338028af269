@@ -27,6 +27,7 @@ export default function DashboardOverview({ data }: { data: DashboardData }) {
   const enrichedStandorte = crud.enriched.standorte;
   const clock = useClock();
   const [filter, setFilter] = useState<MapFilter>('all');
+  const [selectedZwecke, setSelectedZwecke] = useState<string[]>([]);
 
   const ageDays = (s: EnrichedStandorte): number => {
     const raw = s.createdat || s.fields.entdeckt_am;
@@ -47,7 +48,12 @@ export default function DashboardOverview({ data }: { data: DashboardData }) {
   );
   const pflege = useMemo(() => enrichedStandorte.filter(needsCare), [enrichedStandorte]);
 
-  const shown = filter === 'neu' ? neu : filter === 'pflege' ? pflege : enrichedStandorte;
+  const byFilter = filter === 'neu' ? neu : filter === 'pflege' ? pflege : enrichedStandorte;
+  const shown = selectedZwecke.length === 0
+    ? byFilter
+    : byFilter.filter(s => selectedZwecke.includes(extractRecordId(s.fields.zweck) ?? ''));
+  const toggleZweck = (id: string) =>
+    setSelectedZwecke(cur => (cur.includes(id) ? cur.filter(x => x !== id) : [...cur, id]));
 
   const markers: MapMarker[] = shown.flatMap(s => {
     const geo = s.fields.position;
@@ -120,6 +126,33 @@ export default function DashboardOverview({ data }: { data: DashboardData }) {
           )}
         </div>
       </header>
+
+      {zwecke.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label={appLabel('zwecke')}>
+          <span className="text-sm font-medium text-muted-foreground">{tx('Zwecke auf der Karte')}</span>
+          {zwecke.map(z => {
+            const active = selectedZwecke.includes(z.record_id);
+            return (
+              <Button
+                key={z.record_id}
+                size="sm"
+                variant={active ? 'default' : 'outline'}
+                aria-pressed={active}
+                onClick={() => toggleZweck(z.record_id)}
+                className="max-w-full"
+              >
+                <span className="truncate">{z.fields.bezeichnung ?? tx('Ohne Bezeichnung')}</span>
+                <span className="opacity-70">{countsByZweck.get(z.record_id) ?? 0}</span>
+              </Button>
+            );
+          })}
+          {selectedZwecke.length > 0 && (
+            <Button size="sm" variant="ghost" onClick={() => setSelectedZwecke([])}>
+              {tx('Alle anzeigen')}
+            </Button>
+          )}
+        </div>
+      )}
 
       <DashboardGrid
         variant="wide"

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "flows": [
+    {
+      "path": "/intents/standort-melden",
+      "label": "Standort melden",
+      "description": "Standort mit Zweck, Position, Adresse und Notizen in einem Ablauf melden",
+      "file": "src/pages/intents/StandortMeldenPage.tsx",
+      "summary": "/**\n * Standort melden — 5-Schritt-Wizard + Prüfen.\n * Steps: 1) Zweck wählen → 2) Titel & Position → 3) Adresse → 4) Notizen & Entdeckungsdatum → 5) Melder → 6) Prüfen & melden.\n * Reads: zwecke. Writes: standorte (one create, via useStandortMeldenFlow).\n * Composes: IntentWizardShell, EntitySelectStep, Bound, Field, GeoMapPicker, StepNav, SummaryStep, SuccessStep.\n */",
+      "components": [
+        "Bound",
+        "Button",
+        "EntitySelectStep",
+        "Field",
+        "GeoMapPicker",
+        "Input",
+        "IntentWizardShell",
+        "Label",
+        "StepNav",
+        "SuccessStep",
+        "SummaryStep",
+        "WizardStep"
+      ],
+      "writes": []
+    }
+  ],
+  "unregistered_pages": []
+}

@@ -1,4 +1,26 @@
 {
   "version": 1,
-  "pages": []
+  "pages": [
+    {
+      "slug": "standort-melden",
+      "type": "custom",
+      "entity": "standorte",
+      "title": "Standort melden",
+      "published": true,
+      "fields": [
+        "zweck",
+        "titel",
+        "position",
+        "strasse",
+        "hausnummer",
+        "postleitzahl",
+        "ort",
+        "notizen",
+        "entdeckt_am",
+        "melder_vorname",
+        "melder_nachname"
+      ],
+      "policy": null
+    }
+  ]
 }
