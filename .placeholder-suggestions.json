@@ -1,0 +1,19 @@
+{
+  "ZweckeDialog.tsx": {
+    "bezeichnung": "z. B. Verkehrszählung",
+    "beschreibung": "Wofür wird gezählt?",
+    "erfassungshinweise": "Was ist beim Erfassen wichtig?"
+  },
+  "StandorteDialog.tsx": {
+    "zweck": "Welcher Zweck?",
+    "titel": "z. B. Skatepark Nord",
+    "strasse": "z. B. Hauptstraße",
+    "hausnummer": "z. B. 12a",
+    "postleitzahl": "z. B. 10115",
+    "ort": "z. B. Berlin",
+    "notizen": "Was ist wichtig am Standort?",
+    "entdeckt_am": "Wann wurde er entdeckt?",
+    "melder_vorname": "z. B. Anna",
+    "melder_nachname": "z. B. Schmidt"
+  }
+}

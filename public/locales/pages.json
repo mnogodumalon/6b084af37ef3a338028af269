@@ -1,0 +1,33 @@
+{
+  "pages": {
+    "en": {
+      "Adresse unvollständig": "Address incomplete",
+      "Alle Standorte haben Straße und Ort.": "All locations have a street and city.",
+      "Alles gepflegt — keine neuen Meldungen in den letzten Tagen.": "All up to date — no new reports in the last few days.",
+      "Bearbeiten": "Edit",
+      "Ergänzen": "Complete",
+      "Keine neuen Meldungen in den letzten 7 Tagen.": "No new reports in the last 7 days.",
+      "Neu (7 Tage)": "New (7 days)",
+      "Neu gemeldet": "Newly reported",
+      "Neu gemeldet: {0} — alle Adressen sind vollständig.": "Newly reported: {0} — all addresses are complete.",
+      "Neu gemeldet: {0} — {1} brauchen noch Adressdaten.": "Newly reported: {0} — {1} still need address details.",
+      "Noch kein Zweck angelegt.": "No purpose created yet.",
+      "Noch keine Standorte — melde den ersten oder teile das Meldeformular.": "No locations yet — report the first one or share the report form.",
+      "Ohne Bezeichnung": "No name",
+      "Ohne Titel": "Untitled",
+      "Ohne Zweck": "No purpose",
+      "Ort fehlt": "City missing",
+      "Standort erfassen": "Add location",
+      "Standort melden": "Report location",
+      "Standorte je Zweck": "Locations by purpose",
+      "Straße fehlt": "Street missing",
+      "Straße und Ort fehlen": "Street and city missing",
+      "Vollständig": "Complete",
+      "Zur Nachpflege": "Needs follow-up",
+      "Zur Nachpflege: {0} — Straße oder Ort fehlen.": "Needs follow-up: {0} — street or city missing.",
+      "Zweck": "Purpose",
+      "Zweck anlegen": "Create purpose"
+    }
+  },
+  "v": 1
+}
