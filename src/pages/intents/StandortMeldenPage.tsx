@@ -27,6 +27,7 @@ const DEFAULT_CENTER = { lat: 51.1657, long: 10.4515 };
 interface GeoValue {
   lat: number;
   long: number;
+  info: string;
 }
 
 function isGeo(v: unknown): v is GeoValue {
@@ -35,7 +36,9 @@ function isGeo(v: unknown): v is GeoValue {
 
 // Der Wert wird als Objekt geschrieben; toString sorgt dafür, dass die Prüfen-Seite Koordinaten statt „[object Object]“ zeigt.
 function makeGeo(lat: number, long: number): GeoValue {
-  const rounded = { lat: Math.round(lat * 1e6) / 1e6, long: Math.round(long * 1e6) / 1e6 };
+  const rLat = Math.round(lat * 1e6) / 1e6;
+  const rLong = Math.round(long * 1e6) / 1e6;
+  const rounded = { lat: rLat, long: rLong, info: `${rLat.toFixed(5)}, ${rLong.toFixed(5)}` };
   return Object.defineProperty({ ...rounded }, 'toString', {
     value: () => `${rounded.lat.toFixed(5)}, ${rounded.long.toFixed(5)}`,
     enumerable: false,
