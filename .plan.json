@@ -146,7 +146,7 @@
             "bezeichnung"
           ],
           "filter": null,
-          "max_records": 100
+          "max_records": null
         },
         {
           "entity": "standorte",
@@ -159,12 +159,10 @@
             "postleitzahl",
             "ort",
             "notizen",
-            "entdeckt_am",
-            "melder_vorname",
-            "melder_nachname"
+            "entdeckt_am"
           ],
           "filter": null,
-          "max_records": 500
+          "max_records": null
         }
       ],
       "creates": [],
@@ -176,7 +174,7 @@
       "link_param": null,
       "door_per_record": null,
       "vote": null,
-      "brief": "# Public page `standorte-karte`\nStandorte auf der Karte\n\n## Lists (declare exactly these in the surface)\n- `zwecke`: columns `bezeichnung`, max_records 100\n- `standorte`: columns `zweck`, `titel`, `position`, `strasse`, `hausnummer`, `postleitzahl`, `ort`, `notizen`, `entdeckt_am`, `melder_vorname`, `melder_nachname`, max_records 500\n\n## Availability — mechanical, write nothing for it\nA picker (`useRecordSearch`) never offers a record another record already takes (a booked slot) — the layer leaves it out. To SHOW booked periods, call `useOccupancy(port, '<entity>')` and hand `blocked` to AvailabilityRangePicker; the integration gives the page exactly that read (dates or the reference, never who booked). Never declare a list of bookings with names or contacts to work availability out yourself.\n\nPublish: never from here — every page starts as a draft; the owner publishes it under Verwaltung → Öffentliche Seiten after the build (the plan wishes it published)\n"
+      "brief": "# Public page `standorte-karte`\nStandorte auf der Karte\n\n## Lists (declare exactly these in the surface)\n- `zwecke`: columns `bezeichnung`\n- `standorte`: columns `zweck`, `titel`, `position`, `strasse`, `hausnummer`, `postleitzahl`, `ort`, `notizen`, `entdeckt_am`\n\n## Availability — mechanical, write nothing for it\nA picker (`useRecordSearch`) never offers a record another record already takes (a booked slot) — the layer leaves it out. To SHOW booked periods, call `useOccupancy(port, '<entity>')` and hand `blocked` to AvailabilityRangePicker; the integration gives the page exactly that read (dates or the reference, never who booked). Never declare a list of bookings with names or contacts to work availability out yourself.\n\nPublish: never from here — every page starts as a draft; the owner publishes it under Verwaltung → Öffentliche Seiten after the build (the plan wishes it published)\n"
     }
   ],
   "tools": [],

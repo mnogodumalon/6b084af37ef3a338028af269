@@ -4,7 +4,8 @@ import { Button } from '@/components/ui/button';
 import {
   Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle,
 } from '@/components/ui/dialog';
-import { MapWidget, MapSkeleton, type MapMarker } from '@/components/widgets/MapWidget';
+import { MapWidget, MapSkeleton, type MapMarker, type MapTone, type MapIcon } from '@/components/widgets/MapWidget';
+import { IconBuilding, IconFlag, IconBuildingStore, IconStar } from '@tabler/icons-react';
 import { loadPublicPagesConfig, type PublicPagesConfig, type PublicPageConfig } from '@/lib/publicClient';
 import { createPublicPort } from '@/lib/journey/publicPort';
 import { fieldRef, fieldText, type JourneyRecord } from '@/lib/journey';
@@ -12,6 +13,24 @@ import { tx } from '@/i18n';
 
 const SLUG = 'standorte-karte';
 const PAGE_SIZE = 10;
+
+// Feste Palette: Farbe + Symbol je Zweck, vergeben nach stabiler Reihenfolge (Bezeichnung, dann ID).
+const PALETTE: { tone: MapTone; icon: MapIcon; Glyph: typeof IconBuilding; dot: string }[] = [
+  { tone: 'primary', icon: 'building', Glyph: IconBuilding, dot: 'bg-primary' },
+  { tone: 'destructive', icon: 'flag', Glyph: IconFlag, dot: 'bg-destructive' },
+  { tone: 'success', icon: 'store', Glyph: IconBuildingStore, dot: 'bg-emerald-600' },
+  { tone: 'warning', icon: 'star', Glyph: IconStar, dot: 'bg-amber-500' },
+];
+type Look = (typeof PALETTE)[number];
+
+function Swatch({ look }: { look: Look }) {
+  const G = look.Glyph;
+  return (
+    <span aria-hidden className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-white ring-1 ring-background ${look.dot}`}>
+      <G size={13} stroke={2.2} />
+    </span>
+  );
+}
 
 interface Geo { lat: number; long: number; info?: string }
 
@@ -95,6 +114,15 @@ export default function StandorteKarte() {
     return m;
   }, [zwecke]);
 
+  const lookOf = useMemo(() => {
+    const sorted = [...zwecke].sort(
+      (a, b) => fieldText(a, 'bezeichnung').localeCompare(fieldText(b, 'bezeichnung')) || a.id.localeCompare(b.id),
+    );
+    const m = new Map<string, Look>();
+    sorted.forEach((z, i) => m.set(z.id, PALETTE[i % PALETTE.length]));
+    return m;
+  }, [zwecke]);
+
   const filtered = useMemo(
     () => standorte.filter(s => {
       if (selected.length === 0) return true;
@@ -108,9 +136,13 @@ export default function StandorteKarte() {
     () => filtered.flatMap(s => {
       const g = geoOf(s);
       if (!g) return [];
-      return [{ id: s.id, lat: g.lat, long: g.long, title: fieldText(s, 'titel'), subtitle: addressOf(s) || undefined, icon: 'map' as const }];
+      const ref = fieldRef(s, 'zweck');
+      const look = ref ? lookOf.get(ref) : undefined;
+      const zname = (ref && zweckName.get(ref)) || '';
+      const subtitle = [zname, addressOf(s)].filter(Boolean).join(' · ') || undefined;
+      return [{ id: s.id, lat: g.lat, long: g.long, title: fieldText(s, 'titel'), subtitle, tone: look?.tone ?? 'default', icon: look?.icon ?? 'map' }];
     }),
-    [filtered],
+    [filtered, lookOf, zweckName],
   );
 
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
@@ -131,6 +163,10 @@ export default function StandorteKarte() {
     const ref = fieldRef(s, 'zweck');
     return (ref && zweckName.get(ref)) || '';
   };
+  const lookFor = (s: JourneyRecord) => {
+    const ref = fieldRef(s, 'zweck');
+    return ref ? lookOf.get(ref) : undefined;
+  };
   const openGeo = open ? geoOf(open) : null;
 
   return (
@@ -146,9 +182,10 @@ export default function StandorteKarte() {
                   key={z.id}
                   type="button"
                   aria-pressed={active}
-                  className="min-h-11 min-w-11 rounded-full border bg-background px-4 text-sm hover:bg-muted aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+                  className="inline-flex min-h-11 min-w-11 items-center gap-2 rounded-full border bg-background px-4 text-sm hover:bg-muted aria-pressed:border-2 aria-pressed:border-foreground aria-pressed:font-semibold"
                   onClick={() => toggle(z.id)}
                 >
+                  {lookOf.get(z.id) && <Swatch look={lookOf.get(z.id)!} />}
                   {fieldText(z, 'bezeichnung')}
                 </button>
               );
@@ -182,6 +219,21 @@ export default function StandorteKarte() {
               </p>
             )}
 
+            {zwecke.length > 0 && (
+              <section aria-label={tx('Legende')} className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+                <span className="font-medium">{tx('Legende')}</span>
+                {zwecke.map(z => {
+                  const look = lookOf.get(z.id);
+                  return (
+                    <span key={z.id} className="inline-flex items-center gap-1.5">
+                      {look && <Swatch look={look} />}
+                      {fieldText(z, 'bezeichnung')}
+                    </span>
+                  );
+                })}
+              </section>
+            )}
+
             <section aria-label={tx('Liste der Standorte')} className="space-y-3">
               <h2 className="text-base font-semibold">{tx`Standorte (${filtered.length})`}</h2>
               {filtered.length === 0 ? (
@@ -196,7 +248,12 @@ export default function StandorteKarte() {
                         className="min-h-11 w-full px-4 py-3 text-left hover:bg-muted"
                       >
                         <span className="block font-medium">{fieldText(s, 'titel')}</span>
-                        {purposeOf(s) && <span className="block text-xs text-primary">{purposeOf(s)}</span>}
+                        {purposeOf(s) && (
+                          <span className="mt-0.5 flex items-center gap-1.5 text-xs font-medium">
+                            {lookFor(s) && <Swatch look={lookFor(s)!} />}
+                            {purposeOf(s)}
+                          </span>
+                        )}
                         {addressOf(s) && <span className="block text-sm text-muted-foreground">{addressOf(s)}</span>}
                       </button>
                     </li>
@@ -225,7 +282,10 @@ export default function StandorteKarte() {
             <>
               <DialogHeader>
                 <DialogTitle>{fieldText(open, 'titel')}</DialogTitle>
-                <DialogDescription>{purposeOf(open) || tx('Standort')}</DialogDescription>
+                <DialogDescription className="flex items-center gap-1.5">
+                  {lookFor(open) && <Swatch look={lookFor(open)!} />}
+                  {purposeOf(open) || tx('Standort')}
+                </DialogDescription>
               </DialogHeader>
               <dl className="space-y-3">
                 <Row label={tx('Zweck')} value={purposeOf(open)} />
