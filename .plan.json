@@ -55,15 +55,15 @@
           "op": "create",
           "when": "always",
           "fields": {
-            "zweck": "picked",
-            "titel": "user",
-            "position": "user",
-            "strasse": "user",
-            "hausnummer": "user",
-            "postleitzahl": "user",
             "ort": "user",
+            "titel": "user",
+            "zweck": "picked",
             "notizen": "user",
+            "strasse": "user",
+            "position": "user",
+            "hausnummer": "user",
             "entdeckt_am": "user",
+            "postleitzahl": "user",
             "melder_vorname": "user",
             "melder_nachname": "user"
           },
@@ -73,7 +73,7 @@
         }
       ],
       "required": [],
-      "brief": "# Flow `standort-melden` — Standort melden\nDas Atlas-Team erfasst einen entdeckten Standort mit Zweck, Position, Adresse, Notizen und Meldernamen in einem Ablauf. Anhänge werden danach am Standort ergänzt.\n\n## Your hook — import it, never rebuild what it owns\n`import { useStandortMeldenFlow } from '@/lib/journey/flows/StandortMelden';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: zweck), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Zweck aus den vorhandenen Zwecken wählen\n2. Titel und Position des Standorts angeben\n3. Adresse (Straße, Hausnummer, Postleitzahl, Ort) eintragen\n4. Notizen und Entdeckungsdatum ergänzen\n5. Namen der meldenden Person eintragen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `standorte`:\n    - `zweck`: from the record the user picks in this flow\n    - `titel`: the user enters it (bind it through the layer: form.field/…)\n    - `position`: the user enters it (bind it through the layer: form.field/…)\n    - `strasse`: the user enters it (bind it through the layer: form.field/…)\n    - `hausnummer`: the user enters it (bind it through the layer: form.field/…)\n    - `postleitzahl`: the user enters it (bind it through the layer: form.field/…)\n    - `ort`: the user enters it (bind it through the layer: form.field/…)\n    - `notizen`: the user enters it (bind it through the layer: form.field/…)\n    - `entdeckt_am`: the user enters it (bind it through the layer: form.field/…)\n    - `melder_vorname`: the user enters it (bind it through the layer: form.field/…)\n    - `melder_nachname`: the user enters it (bind it through the layer: form.field/…)\n\n## Reads\n- `zwecke` columns bezeichnung, beschreibung, erfassungshinweise\n\n## Checks BEFORE the write (block the submit with the message when they fail)\n- required_context (field=`standorte.zweck`) — message: „Bitte zuerst einen Zweck wählen.“\n\n## Success page\n- the review ends with ONE button per way to finish — spread `variants={flow.actions}` onto <SummaryStep>, never write your own confirm buttons: „Standort melden“ sets ; „Melden und nächsten erfassen“ sets \n- shows: `standorte.titel`, `standorte.zweck`\n- next flows to offer: `standort-melden`\n"
+      "brief": "# Flow `standort-melden` — Standort melden\nDas Atlas-Team erfasst einen entdeckten Standort mit Zweck, Position, Adresse, Notizen und Meldernamen in einem Ablauf. Anhänge werden danach am Standort ergänzt.\n\n## Your hook — import it, never rebuild what it owns\n`import { useStandortMeldenFlow } from '@/lib/journey/flows/StandortMelden';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: zweck), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Zweck aus den vorhandenen Zwecken wählen\n2. Titel und Position des Standorts angeben\n3. Adresse (Straße, Hausnummer, Postleitzahl, Ort) eintragen\n4. Notizen und Entdeckungsdatum ergänzen\n5. Namen der meldenden Person eintragen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `standorte`:\n    - `ort`: the user enters it (bind it through the layer: form.field/…)\n    - `titel`: the user enters it (bind it through the layer: form.field/…)\n    - `zweck`: from the record the user picks in this flow\n    - `notizen`: the user enters it (bind it through the layer: form.field/…)\n    - `strasse`: the user enters it (bind it through the layer: form.field/…)\n    - `position`: the user enters it (bind it through the layer: form.field/…)\n    - `hausnummer`: the user enters it (bind it through the layer: form.field/…)\n    - `entdeckt_am`: the user enters it (bind it through the layer: form.field/…)\n    - `postleitzahl`: the user enters it (bind it through the layer: form.field/…)\n    - `melder_vorname`: the user enters it (bind it through the layer: form.field/…)\n    - `melder_nachname`: the user enters it (bind it through the layer: form.field/…)\n\n## Reads\n- `zwecke` columns bezeichnung, beschreibung, erfassungshinweise\n\n## Checks BEFORE the write (block the submit with the message when they fail)\n- required_context (field=`standorte.zweck`) — message: „Bitte zuerst einen Zweck wählen.“\n\n## Success page\n- the review ends with ONE button per way to finish — spread `variants={flow.actions}` onto <SummaryStep>, never write your own confirm buttons: „Standort melden“ sets ; „Melden und nächsten erfassen“ sets \n- shows: `standorte.titel`, `standorte.zweck`\n- next flows to offer: `standort-melden`\n"
     }
   ],
   "public_pages": [
@@ -90,13 +90,13 @@
             "erfassungshinweise"
           ],
           "filter": null,
-          "max_records": null
+          "max_records": 100
         },
         {
           "entity": "standorte",
           "columns": [
-            "titel",
             "zweck",
+            "titel",
             "strasse",
             "hausnummer",
             "ort",
@@ -110,15 +110,15 @@
         {
           "entity": "standorte",
           "fields": {
-            "zweck": "picked",
-            "titel": "user",
-            "position": "user",
-            "strasse": "user",
-            "hausnummer": "user",
-            "postleitzahl": "user",
             "ort": "user",
+            "titel": "user",
+            "zweck": "picked",
             "notizen": "user",
+            "strasse": "user",
+            "position": "user",
+            "hausnummer": "user",
             "entdeckt_am": "user",
+            "postleitzahl": "user",
             "melder_vorname": "user",
             "melder_nachname": "user"
           },
@@ -133,7 +133,7 @@
       "link_param": null,
       "door_per_record": null,
       "vote": null,
-      "brief": "# Public page `standort-melden`\nJeder Besucher meldet ohne Anmeldung einen entdeckten Standort: Zweck wählen, Titel und Position angeben, Adresse und Notizen ergänzen, Entdeckungsdatum und eigenen Namen eintragen. Die gemeldeten Standorte erscheinen danach in der Liste der Seite.\n\n## Lists (declare exactly these in the surface)\n- `zwecke`: columns `bezeichnung`, `beschreibung`, `erfassungshinweise`\n- `standorte`: columns `titel`, `zweck`, `strasse`, `hausnummer`, `ort`, `entdeckt_am`, max_records 50\n\n## Creates (declare exactly these in the surface)\n- `standorte`: visitor fields `zweck`, `titel`, `position`, `strasse`, `hausnummer`, `postleitzahl`, `ort`, `notizen`, `entdeckt_am`, `melder_vorname`, `melder_nachname`\n\n## One row per submission, one winner\n- `standorte`: ONE row per SUBMISSION — one send creates one record per option, so the row is neither the record (EF-46: nine rows for three people) nor the typed name (EF-43: two people with the same name became one row). The group key is the page's own device field; without one, the same name within a few seconds of `createdAt` is one send. Use the layer: `submissionsOf(standorte, { names: ['melder_vorname', 'melder_nachname'] })` from `@/lib/journey` — `s.label` carries a time suffix when another send has the same name, `s.records` are the answers, and every stored record counts once in the sums (the smoke serves two sends: two records one second apart with the same key, one more of the same name two days earlier — it expects two rows).\n- A „most popular“/„best“ mark is exactly ONE option: `topOne(items, [most yes, then most maybe], earliest date)` from `@/lib/journey`, compared by id — never `count === Math.max(...)` (EF-44: a tie marked two dates).\n- Every button a thumb presses (a vote cell, a chip) is at least 44 px high: `min-h-11` (K8).\n\n## Availability — mechanical, write nothing for it\nA picker (`useRecordSearch`) never offers a record another record already takes (a booked slot) — the layer leaves it out. To SHOW booked periods, call `useOccupancy(port, '<entity>')` and hand `blocked` to AvailabilityRangePicker; the integration gives the page exactly that read (dates or the reference, never who booked). Never declare a list of bookings with names or contacts to work availability out yourself.\n\nPublish: never from here — every page starts as a draft; the owner publishes it under Verwaltung → Öffentliche Seiten after the build (the plan wishes it published)\n"
+      "brief": "# Public page `standort-melden`\nJeder Besucher meldet ohne Anmeldung einen entdeckten Standort: Zweck wählen, Titel und Position angeben, Adresse und Notizen ergänzen, Entdeckungsdatum und eigenen Namen eintragen. Die gemeldeten Standorte erscheinen danach in der Liste der Seite.\n\n## Lists (declare exactly these in the surface)\n- `zwecke`: columns `bezeichnung`, `beschreibung`, `erfassungshinweise`, max_records 100\n- `standorte`: columns `zweck`, `titel`, `strasse`, `hausnummer`, `ort`, `entdeckt_am`, max_records 50\n\n## Creates (declare exactly these in the surface)\n- `standorte`: visitor fields `ort`, `titel`, `zweck`, `notizen`, `strasse`, `position`, `hausnummer`, `entdeckt_am`, `postleitzahl`, `melder_vorname`, `melder_nachname`\n\n## One row per submission, one winner\n- `standorte`: ONE row per SUBMISSION — one send creates one record per option, so the row is neither the record (EF-46: nine rows for three people) nor the typed name (EF-43: two people with the same name became one row). The group key is the page's own device field; without one, the same name within a few seconds of `createdAt` is one send. Use the layer: `submissionsOf(standorte, { names: ['melder_vorname', 'melder_nachname'] })` from `@/lib/journey` — `s.label` carries a time suffix when another send has the same name, `s.records` are the answers, and every stored record counts once in the sums (the smoke serves two sends: two records one second apart with the same key, one more of the same name two days earlier — it expects two rows).\n- A „most popular“/„best“ mark is exactly ONE option: `topOne(items, [most yes, then most maybe], earliest date)` from `@/lib/journey`, compared by id — never `count === Math.max(...)` (EF-44: a tie marked two dates).\n- Every button a thumb presses (a vote cell, a chip) is at least 44 px high: `min-h-11` (K8).\n\n## Availability — mechanical, write nothing for it\nA picker (`useRecordSearch`) never offers a record another record already takes (a booked slot) — the layer leaves it out. To SHOW booked periods, call `useOccupancy(port, '<entity>')` and hand `blocked` to AvailabilityRangePicker; the integration gives the page exactly that read (dates or the reference, never who booked). Never declare a list of bookings with names or contacts to work availability out yourself.\n\nPublish: never from here — every page starts as a draft; the owner publishes it under Verwaltung → Öffentliche Seiten after the build (the plan wishes it published)\n"
     }
   ],
   "tools": [],
@@ -157,19 +157,27 @@
     {
       "wish": "Übersicht der Standorte je Zweck",
       "feature": "distribution_view"
+    },
+    {
+      "wish": "Auswahl der Zwecke und Anzeige nur der Standorte der ausgewählten Zwecke auf der Karte",
+      "feature": "search_filter"
+    },
+    {
+      "wish": "Standorte nach Zweck gefiltert auf einer Karte anzeigen",
+      "feature": "search_filter"
     }
   ],
   "ownership": {
     "standorte": {
-      "zweck": "intent:standort-melden",
-      "titel": "intent:standort-melden",
-      "position": "intent:standort-melden",
-      "strasse": "intent:standort-melden",
-      "hausnummer": "intent:standort-melden",
-      "postleitzahl": "intent:standort-melden",
       "ort": "intent:standort-melden",
+      "titel": "intent:standort-melden",
+      "zweck": "intent:standort-melden",
       "notizen": "intent:standort-melden",
+      "strasse": "intent:standort-melden",
+      "position": "intent:standort-melden",
+      "hausnummer": "intent:standort-melden",
       "entdeckt_am": "intent:standort-melden",
+      "postleitzahl": "intent:standort-melden",
       "melder_vorname": "intent:standort-melden",
       "melder_nachname": "intent:standort-melden"
     }

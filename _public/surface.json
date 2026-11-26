@@ -47,6 +47,39 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "standorte-karte",
+      "component": "StandorteKarte",
+      "title": "Standorte auf der Karte",
+      "endpoints": [
+        {
+          "entity": "zwecke",
+          "op": "list",
+          "fields": [
+            "bezeichnung"
+          ],
+          "max_records": 100
+        },
+        {
+          "entity": "standorte",
+          "op": "list",
+          "fields": [
+            "zweck",
+            "titel",
+            "position",
+            "strasse",
+            "hausnummer",
+            "postleitzahl",
+            "ort",
+            "notizen",
+            "entdeckt_am",
+            "melder_vorname",
+            "melder_nachname"
+          ],
+          "max_records": 500
+        }
+      ]
     }
   ]
 }
