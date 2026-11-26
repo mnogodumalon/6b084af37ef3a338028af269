@@ -73,9 +73,7 @@
             "postleitzahl",
             "ort",
             "notizen",
-            "entdeckt_am",
-            "melder_vorname",
-            "melder_nachname"
+            "entdeckt_am"
           ],
           "max_records": 500
         }

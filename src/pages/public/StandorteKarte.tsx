@@ -132,7 +132,6 @@ export default function StandorteKarte() {
     return (ref && zweckName.get(ref)) || '';
   };
   const openGeo = open ? geoOf(open) : null;
-  const openName = open ? [fieldText(open, 'melder_vorname'), fieldText(open, 'melder_nachname')].filter(Boolean).join(' ') : '';
 
   return (
     <PublicShell title={page.title} description={page.description} fullBleed={false} wide>
@@ -237,7 +236,6 @@ export default function StandorteKarte() {
                 />
                 <Row label={tx('Notizen')} value={fieldText(open, 'notizen')} />
                 <Row label={tx('Entdeckt am')} value={fieldText(open, 'entdeckt_am')} />
-                <Row label={tx('Gemeldet von')} value={openName} />
               </dl>
             </>
           )}

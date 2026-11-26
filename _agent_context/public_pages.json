@@ -21,6 +21,15 @@
         "melder_nachname"
       ],
       "policy": null
+    },
+    {
+      "slug": "standorte-karte",
+      "type": "custom",
+      "entity": "zwecke",
+      "title": "Standorte auf der Karte",
+      "published": true,
+      "fields": [],
+      "policy": null
     }
   ]
 }
