@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "standort-melden",
+      "component": "StandortMelden",
+      "title": "Standort melden",
+      "endpoints": [
+        {
+          "entity": "zwecke",
+          "op": "list",
+          "fields": [
+            "bezeichnung",
+            "beschreibung",
+            "erfassungshinweise"
+          ],
+          "max_records": 100
+        },
+        {
+          "entity": "standorte",
+          "op": "list",
+          "fields": [
+            "titel",
+            "zweck",
+            "strasse",
+            "hausnummer",
+            "ort",
+            "entdeckt_am"
+          ],
+          "max_records": 50
+        },
+        {
+          "entity": "standorte",
+          "op": "create",
+          "fields": [
+            "zweck",
+            "titel",
+            "position",
+            "strasse",
+            "hausnummer",
+            "postleitzahl",
+            "ort",
+            "notizen",
+            "entdeckt_am",
+            "melder_vorname",
+            "melder_nachname"
+          ]
+        }
+      ]
+    }
+  ]
+}
